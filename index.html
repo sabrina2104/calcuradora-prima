@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuánto le deben de prima en diciembre? Calculadora de la prima de servicios</title>
+<meta name="claude:search" content="Calculadora de la prima de servicios de diciembre en Colombia. La persona escribe su salario, el tipo de vinculación y la fecha de ingreso, y ve cuánto le corresponde y la fórmula. Incluye una tabla por salario y las normas que sustentan el cálculo. Liquidador de prima, prima de Navidad del sector privado.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --soft:#ebf6fc; --ink:#1b1b1b; --muted:#606060; --line:#a8d7f1;
+  --accent:#009bd4; --accent-2:#01addf; --accent-mid:#70c2e8; --accent-soft:#d5ebf9; --up:#1b1b1b; --up-soft:#a8d7f1; --ok:#606060;
+  --warn:#606060; --warn-soft:#d5ebf9;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:0 0 6px;line-height:1.25}
+h2{font-size:1.05rem;margin:24px 0 10px}
+p.lead{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.card{background:var(--soft);border-radius:12px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+select,input[type=date],input[type=number]{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input[type=text]{width:100%;font:inherit;font-size:1.2rem;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.88rem}
+.chk input{margin-top:3px}
+input[type=checkbox]{accent-color:var(--accent)}
+select:focus,input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hint{font-size:.78rem;color:var(--muted);margin-top:4px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media (max-width:620px){.res{grid-template-columns:1fr}}
+.box{border-radius:10px;padding:12px;background:#fff;border:1px solid var(--line)}
+.box .k{font-size:.8rem;color:var(--muted)}
+.box .v{font-size:1.4rem;font-weight:700;margin-top:2px}
+.box .s{font-size:.8rem;color:var(--muted);margin-top:2px}
+.box.main{background:var(--accent-soft);border-color:transparent}
+.box.main .v{color:var(--ink);font-size:1.6rem}
+.box.no{background:var(--warn-soft);border-color:transparent}
+.box.no .v{color:var(--ink);font-size:1.05rem}
+.detail{font-size:.86rem;color:var(--muted);margin-top:12px}
+.detail b{color:var(--ink);font-weight:600}
+.porDias{margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.84rem;background:#fff}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:.76rem}
+.scroll{overflow-x:auto}
+.down{color:var(--up);font-weight:600;background:var(--up-soft)}
+.note{font-size:.8rem;color:var(--muted)}
+.note li{margin-bottom:5px}
+.tag{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;font-weight:600;vertical-align:middle;background:var(--accent-soft);color:var(--ink)}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:2px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Cuánto le deben de prima este diciembre?</h1>
+  <p class="lead">Escriba su salario y calcule la prima de servicios del segundo semestre de 2026. El empleador debe pagarla a más tardar el 20 de diciembre, que este año cae en domingo. <span class="tag">Sector privado y trabajo doméstico</span></p>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="tipo">¿Cómo está vinculado?</label>
+        <select id="tipo">
+          <option value="emp" selected>Contrato laboral (empleado)</option>
+          <option value="dom">Trabajo doméstico</option>
+          <option value="apP">Aprendiz en etapa práctica</option>
+          <option value="apL">Aprendiz en etapa lectiva</option>
+          <option value="int">Salario integral</option>
+          <option value="ops">Contrato de prestación de servicios</option>
+        </select>
+      </div>
+      <div>
+        <label for="ini">Fecha en que empezó a trabajar</label>
+        <input type="date" id="ini" value="2026-07-01" min="2000-01-01" max="2026-12-31">
+        <div class="hint">Si entró antes del 1 de julio de 2026, déjela en esa fecha.</div>
+      </div>
+    </div>
+
+    <label id="lblSal" for="sal" style="margin-top:12px">Salario mensual (COP)</label>
+    <input type="text" id="sal" inputmode="numeric" value="1'750.905" autocomplete="off">
+    <div class="hint" id="hintSal">Incluya todo lo que recibe como salario: horas extra, recargos y comisiones. No incluya el auxilio de transporte; la calculadora lo suma.</div>
+
+    <div class="chk" id="rowDias"><input type="checkbox" id="porDias"><span>Trabajo por días (algunos días a la semana)</span></div>
+    <div class="porDias hide" id="boxDias">
+      <div class="grid">
+        <div><label for="valDia">Valor de cada día (COP)</label><input type="text" id="valDia" inputmode="numeric" value="" autocomplete="off"></div>
+        <div><label for="diasSem">Días a la semana</label><input type="number" id="diasSem" min="1" max="6" step="1" value="2"></div>
+      </div>
+      <div class="hint">El salario mensual se calcula como lo indica el Ministerio del Trabajo: valor del día × días a la semana × 4,33.</div>
+    </div>
+
+    <div class="chk" id="rowAux"><input type="checkbox" id="aux" checked><span id="txtAux">Recibo auxilio de transporte</span></div>
+
+    <div class="grid" style="margin-top:12px">
+      <div>
+        <label for="noRem">Días de licencia no remunerada o suspensión del contrato desde el 1 de julio</label>
+        <input type="number" id="noRem" min="0" max="180" step="1" value="0">
+      </div>
+    </div>
+
+    <div class="res">
+      <div class="box main" id="bPrima"><div class="k">Prima de diciembre</div><div class="v" id="rPrima">–</div><div class="s" id="sPrima"></div></div>
+      <div class="box" id="bBase"><div class="k">Base de liquidación</div><div class="v" id="rBase">–</div><div class="s" id="sBase"></div></div>
+      <div class="box" id="bDias"><div class="k">Días que se cuentan</div><div class="v" id="rDias">–</div><div class="s" id="sDias"></div></div>
+    </div>
+    <div class="detail" id="detail"></div>
+  </div>
+
+  <h2>Prima de diciembre según el salario</h2>
+  <div class="card scroll">
+    <table id="tSal"><thead><tr><th>Salario</th><th>Salarios mínimos</th><th>Auxilio de transporte</th><th>Base</th><th>Prima (semestre completo)</th></tr></thead><tbody></tbody></table>
+    <p class="note" id="notaSalto"></p>
+  </div>
+
+  <h2>Cómo se calcula</h2>
+  <div class="card">
+    <ul class="note">
+      <li><b>La regla:</b> la prima de servicios equivale a 30 días de salario por año y se paga en dos partes: la mitad a más tardar el 30 de junio y la otra mitad a más tardar en los primeros veinte días de diciembre. Se paga por todo el semestre trabajado o en proporción al tiempo trabajado (Código Sustantivo del Trabajo, art. 306, modificado por la Ley 1788 de 2016).</li>
+      <li><b>La fórmula:</b> (salario + auxilio de transporte) × días trabajados ÷ 360. Un semestre completo equivale a 180 días. La calculadora cuenta todos los meses de 30 días.</li>
+      <li><b>Auxilio de transporte:</b> para liquidar las prestaciones sociales se considera incorporado al salario (Ley 1 de 1963, art. 7). En 2026 es de $249.095 y lo reciben quienes devengan hasta dos salarios mínimos (Decreto 1470 de 2025). La casilla se marca sola según el salario; desmárquela si su empleador no se lo paga porque le da el transporte o porque usted no tiene derecho.</li>
+      <li><b>Salario mínimo:</b> $1'750.905 (Decreto 1469 de 2025). El Consejo de Estado revocó en julio la suspensión provisional de ese decreto; el proceso de nulidad sigue en curso.</li>
+      <li><b>Trabajo doméstico:</b> desde la Ley 1788 de 2016 tiene derecho a la prima, incluido quien trabaja por días. En ese caso, el salario del mes se calcula como valor del día × días a la semana × 4,33, como lo explica el Ministerio del Trabajo, y el auxilio de transporte se suma solo por los días trabajados (Ley 15 de 1959, art. 2, parágrafo).</li>
+      <li><b>Aprendices:</b> según la Circular 0083 de 2025 del Ministerio del Trabajo, los aprendices en etapa práctica o formación dual tienen derecho a la prima de servicios. La circular no la incluye para la etapa lectiva.</li>
+      <li><b>Salario integral:</b> ya compensa de antemano las primas legales y extralegales (Código Sustantivo del Trabajo, art. 132).</li>
+      <li><b>Contratos de prestación de servicios:</b> no son contratos laborales, así que no generan prima.</li>
+      <li><b>Lo que no cubre:</b> la prima de Navidad de los servidores públicos, que tiene otras reglas; primas extralegales o de convenciones colectivas. Si su salario cambia mes a mes, el resultado es aproximado: confírmelo con su empleador o con el Ministerio del Trabajo. Los valores se redondean al peso.</li>
+      <li><b>Si no le pagan:</b> puede presentar una queja ante el Ministerio del Trabajo.</li>
+    </ul>
+  </div>
+  <p class="note">Fuentes: <a href="https://normativa.colpensiones.gov.co/colpensiones/docs/codigo_sustantivo_trabajo_pr010.htm" target="_blank" rel="noopener">Código Sustantivo del Trabajo, arts. 306 y 307</a> · <a href="https://normativa.colpensiones.gov.co/colpensiones/docs/codigo_sustantivo_trabajo_pr004.htm" target="_blank" rel="noopener">Código Sustantivo del Trabajo, art. 132</a> · <a href="https://normativa.colpensiones.gov.co/colpens/docs/ley_1788_2016.htm" target="_blank" rel="noopener">Ley 1788 de 2016</a> · <a href="https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/pdf/ley_0015_1959.pdf" target="_blank" rel="noopener">Ley 1 de 1963, art. 7 (en Ley 15 de 1959)</a> · <a href="https://sidn.ramajudicial.gov.co/SIDN//NORMATIVA/TEXTOS_COMPLETOS/5_DECRETOS/DECRETOS%202025/Decreto%201469%20de%202025.pdf" target="_blank" rel="noopener">Decreto 1469 de 2025</a> · <a href="https://cancilleria.gov.co/normograma/compilacion/docs/decreto_1470_2025.htm" target="_blank" rel="noopener">Decreto 1470 de 2025</a> · <a href="https://normativa.colpensiones.gov.co/colpens/compilacion/docs/circular_mintra_0083_2025.htm" target="_blank" rel="noopener">Circular 0083 de 2025, Ministerio del Trabajo</a></p>
+</main>
+<script>
+// ===================== Valores que se actualizan cada año =====================
+const SMMLV = 1750905;   // Decreto 1469 de 2025
+const AUX = 249095;      // Decreto 1470 de 2025
+const INICIO_SEM = {a:2026, m:7, d:1};   // 1 de julio de 2026
+// ==============================================================================
+
+// Cifras al estilo de EL TIEMPO: apóstrofo para los millones (1'750.905)
+const miles = n => { const g = Math.round(n).toLocaleString('es-CO').split('.');
+  if(g.length < 3) return g.join('.');
+  const k = g.length - 3; return (k ? g.slice(0, k+1).join('.') : g[0]) + "'" + g.slice(k+1).join('.'); };
+const fmt = n => '$' + miles(n);
+const c2 = n => n.toFixed(2).replace('.',',');
+const parse = s => Number(String(s).split(',')[0].replace(/[^\d]/g,'')) || 0;
+const $ = id => document.getElementById(id);
+
+// Días del semestre con meses de 30 días (del día de inicio al 30 de diciembre, inclusive)
+function diasDesde(a, m, d){
+  if(a < INICIO_SEM.a || (a === INICIO_SEM.a && m < INICIO_SEM.m)){ a = INICIO_SEM.a; m = INICIO_SEM.m; d = 1; }
+  if(a > INICIO_SEM.a) return 0;
+  const dd = Math.min(d, 30);
+  return (12 - m) * 30 + (30 - dd) + 1;
+}
+function tieneAuxPorSalario(sal){ return sal > 0 && sal <= 2 * SMMLV; }
+
+// Cálculo principal; devuelve objeto con todo lo necesario
+function prima(sal, aux, dias, tipo){
+  if(tipo === 'int') return {aplica:false, motivo:'El salario integral ya compensa de antemano las primas legales (Código Sustantivo del Trabajo, art. 132).'};
+  if(tipo === 'ops') return {aplica:false, motivo:'El contrato de prestación de servicios no es un contrato laboral y no genera prima de servicios.'};
+  if(tipo === 'apL') return {aplica:false, motivo:'La Circular 0083 de 2025 del Ministerio del Trabajo reconoce la prima a los aprendices en etapa práctica o formación dual. Para la etapa lectiva solo menciona el apoyo de sostenimiento y la afiliación a salud y riesgos laborales.'};
+  const base = sal + (aux ? auxMes() : 0);
+  return {aplica:true, base, dias, valor: Math.round(base * dias / 360)};
+}
+// Quien trabaja por días recibe el auxilio solo por los días trabajados (Ley 15 de 1959, art. 2, parágrafo)
+function auxMes(){
+  if($('tipo').value === 'dom' && $('porDias').checked){
+    return Math.round(AUX * (Number($('diasSem').value)||0) * 4.33 / 30);
+  }
+  return AUX;
+}
+
+let auxTocado = false;
+function salarioActual(){
+  if($('tipo').value === 'dom' && $('porDias').checked){
+    return Math.round(parse($('valDia').value) * (Number($('diasSem').value)||0) * 4.33);
+  }
+  return parse($('sal').value);
+}
+function calc(){
+  const tipo = $('tipo').value;
+  const esDom = tipo === 'dom';
+  $('rowDias').classList.toggle('hide', !esDom);
+  if(!esDom) $('porDias').checked = false;
+  const porDias = esDom && $('porDias').checked;
+  $('boxDias').classList.toggle('hide', !porDias);
+  $('sal').disabled = porDias;
+  $('lblSal').textContent = tipo.startsWith('ap') ? 'Apoyo de sostenimiento mensual (COP)' : 'Salario mensual (COP)';
+
+  const sal = salarioActual();
+  if(porDias) $('sal').value = sal ? miles(sal) : '';
+  if(!auxTocado) $('aux').checked = tieneAuxPorSalario(sal);
+
+  const noAplicaTipo = ['int','ops','apL'].includes(tipo);
+  $('rowAux').classList.toggle('hide', noAplicaTipo);
+
+  const f = $('ini').value ? $('ini').value.split('-').map(Number) : [2026,7,1];
+  let dias = diasDesde(f[0], f[1], f[2]);
+  const noRem = Math.max(0, Math.floor(Number($('noRem').value) || 0));
+  dias = Math.max(0, dias - noRem);
+
+  const r = prima(sal, $('aux').checked, dias, tipo);
+  const cajas = ['bBase','bDias'];
+  if(!r.aplica){
+    $('bPrima').className = 'box no';
+    $('rPrima').textContent = 'No le corresponde';
+    $('sPrima').textContent = '';
+    cajas.forEach(id => $(id).classList.add('hide'));
+    $('detail').innerHTML = r.motivo;
+    return enviarAltura();
+  }
+  cajas.forEach(id => $(id).classList.remove('hide'));
+  $('bPrima').className = 'box main';
+  if(!sal){ ['rPrima','rBase','rDias'].forEach(id=>$(id).textContent='–'); ['sPrima','sBase','sDias'].forEach(id=>$(id).textContent=''); $('detail').textContent=''; return enviarAltura(); }
+
+  $('rPrima').textContent = fmt(r.valor);
+  $('sPrima').textContent = 'A más tardar el 20 de diciembre';
+  $('rBase').textContent = fmt(r.base);
+  $('sBase').textContent = $('aux').checked ? `Salario ${fmt(sal)} + auxilio ${fmt(auxMes())}${porDias ? ' (por los días trabajados)' : ''}` : 'Salario, sin auxilio de transporte';
+  $('rDias').textContent = dias;
+  $('sDias').textContent = dias === 180 ? 'Semestre completo' : `De 180 del semestre${noRem ? ` (se restaron ${noRem} no remunerados)` : ''}`;
+
+  let det = `Fórmula: <b>${fmt(r.base)} × ${dias} ÷ 360 = ${fmt(r.valor)}</b>. Su salario equivale a ${c2(sal/SMMLV)} salarios mínimos.`;
+  if(!porDias && sal < SMMLV && tipo !== 'apP') det += ` <b>Ojo:</b> el salario es inferior al mínimo. Si trabaja tiempo completo, el salario no puede ser menor a ${fmt(SMMLV)}; si trabaja por días o medio tiempo, la prima se calcula sobre lo que efectivamente recibe.`;
+  if(tipo === 'apP' && sal < SMMLV) det += ' <b>Ojo:</b> en la etapa práctica el apoyo de sostenimiento es como mínimo el 100 % del salario mínimo, según la Circular 0083 de 2025.';
+  if(tipo === 'apP') det += ' La circular no fija una fórmula propia para los aprendices; aquí se usa la general sobre el apoyo de sostenimiento, que tiene categoría de salario.';
+  if($('aux').checked && sal > 2*SMMLV) det += ' <b>Ojo:</b> con un salario de más de dos salarios mínimos no hay derecho legal al auxilio de transporte.';
+  if(sal > 2*SMMLV && sal <= 2*SMMLV + 2*AUX) det += ' Como su salario pasa de dos salarios mínimos, ya no se suma el auxilio de transporte, y su prima puede quedar por debajo de la de alguien que gana exactamente dos salarios mínimos.';
+  $('detail').innerHTML = det;
+  enviarAltura();
+}
+function tabla(){
+  const filas = [[1,'1 salario mínimo'],[1.5,null],[2,'2 salarios mínimos'],['2+1',null],[2.5,null],[3,null],[4,null],[5,null],[8,null]];
+  let h='';
+  filas.forEach(([m])=>{
+    const sal = m === '2+1' ? 2*SMMLV + 1 : Math.round(m*SMMLV);
+    const a = tieneAuxPorSalario(sal);
+    const r = prima(sal, a, 180, 'emp');
+    const lab = m === '2+1' ? `${fmt(sal)}*` : fmt(sal);
+    h += `<tr><td>${lab}</td><td>${c2(sal/SMMLV)}</td><td>${a ? fmt(AUX) : 'No'}</td><td>${fmt(r.base)}</td><td class="${m==='2+1'?'down':''}">${fmt(r.valor)}</td></tr>`;
+  });
+  $('tSal').querySelector('tbody').innerHTML = h;
+  const p2 = prima(2*SMMLV, true, 180, 'emp').valor, p21 = prima(2*SMMLV+1, false, 180, 'emp').valor;
+  $('notaSalto').textContent = `* Dos salarios mínimos más $1. Al pasar ese límite se pierde el auxilio de transporte en la base, y la prima del semestre baja de ${fmt(p2)} a ${fmt(p21)}: ${fmt(p2-p21)} menos.`;
+}
+// Altura automática cuando la página va dentro de un iframe
+function enviarAltura(){
+  try{ if(window.parent !== window) window.parent.postMessage({tipo:'calc-prima-altura', altura: document.documentElement.scrollHeight}, '*'); }catch(e){}
+}
+function reformat(el){ const v=parse(el.value); el.value = v ? miles(v) : ''; }
+$('sal').addEventListener('input',()=>{ reformat($('sal')); auxTocado=false; calc(); });
+$('valDia').addEventListener('input',()=>{ reformat($('valDia')); auxTocado=false; calc(); });
+$('aux').addEventListener('change',()=>{ auxTocado=true; calc(); });
+['tipo','porDias','ini','noRem','diasSem'].forEach(id=>{ $(id).addEventListener('change',()=>{ if(id==='tipo'||id==='porDias') auxTocado=false; calc(); }); $(id).addEventListener('input',calc); });
+window.addEventListener('resize', enviarAltura);
+window.addEventListener('load', enviarAltura);
+calc(); tabla();
+</script>
+</body>
+</html>
